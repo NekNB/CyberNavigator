@@ -4,8 +4,7 @@ bin/*
 
 
 **/.vscode/**
-
-**/.vscode/**
+**/.zed/** */
 *.pem
 *.srl
 
