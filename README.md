@@ -1,56 +1,56 @@
-# CyberNavigator
-**English** | [Русский](README.ru.md)
+# CyberNavigator (КиберНавигатор)
+[English](README.md) | **Русский**
 
-CyberNavigator — online platform featuring articles on digital hygiene and a fraud scheme simulator
-The fraud scheme simulator — online game where the player is targeted by a scammer in a messaging app. Players must spot the tell-tale signs and avoid falling for the scam
+CyberNavigator (КиберНавигатор) — онлайн-платформа со статьями о цифровой гигиене и симулятором мошеннических схем.
+Симулятор мошеннических схем — онлайн-игра, в которой игрок становится целью мошенника в мессенджере. Игроки должны распознать характерные признаки обмана и не попасться на уловку.
 
 <img width="1509" height="844" alt="image" src="https://github.com/user-attachments/assets/fd8daf21-936a-47fa-b742-2655709537c5" />
 
-### Stack
-- [Docker Swarm](https://docs.docker.com/engine/swarm/) — Container orchestration
-- [NuShell](https://www.nushell.sh/) — Structured terminal shell
-- Golang — The entire backend
-- NextJS + TypeScript — The entire frontend
-- Postgres — Metadata of services
-- Mongo — Texts of articles
-- Nginx — Reverse Proxy + SSL certificates + traffik router
-- Docker — Cleaning up dead containers
+### Стек технологий
+- [Docker Swarm](https://docs.docker.com/engine/swarm/) — оркестрация контейнеров
+- [NuShell](https://www.nushell.sh/) — структурированная терминальная оболочка
+- Golang — весь бэкенд
+- NextJS + TypeScript — весь фронтенд
+- Postgres — метаданные сервисов
+- Mongo — тексты статей
+- Nginx — обратный прокси + SSL-сертификаты + маршрутизация трафика
+- Docker — очистка мёртвых контейнеров
 
-### Prepare
-1. Edit /nginx/conf and /nginx/scripts. **Change the domain**
-2. Enter the nushell with command `nu`
-3. Activate the manage.nu module with command `use manage.nu *`
-4. Initialize the secret data with command `init`
-5. Edit the secret data located at /secrets/env/*
-6. Return to the project root
-7. Create the secrets with the command `secrets-create`
+### Подготовка
+1. Отредактируйте /nginx/conf и /nginx/scripts. **Измените домен**
+2. Войдите в nushell командой `nu`
+3. Активируйте модуль manage.nu командой `use manage.nu *`
+4. Инициализируйте секретные данные командой `init`
+5. Отредактируйте секретные данные, расположенные по пути /secrets/env/*
+6. Вернитесь в корень проекта
+7. Создайте секреты командой `secrets-create`
 
-### Project management
-Use the manage.nu module  in nushell with command `use manage.nu *`
-- deploy env — Project Deployment
-- down — Delete the stack
-- update serviceName — Update the service and its image version
-- secrets-update — Use after modifiing the files in /secrets/env/*.secret.env
-- start serviceName — Set 1 replica for the serviceName service
-- stop serviceName — Set 0 replicas for the serviceName service
+### Управление проектом
+Используйте модуль manage.nu в nushell командой `use manage.nu *`
+- deploy env — развёртывание проекта
+- down — удалить стек
+- update serviceName — обновить сервис и версию его образа
+- secrets-update — использовать после изменения файлов /secrets/env/*.secret.env
+- start serviceName — установить 1 реплику для сервиса serviceName
+- stop serviceName — установить 0 реплик для сервиса serviceName
 
-### Development
-> Change image owner «neknarej» to your own in the files: compose.*.yaml and manage.nu. Then reload the manage.nu module with the command `use manage.nu *`
-- send — send all images to Docker Hub. `send serviceName` — send only serviceName
-- tag — Link a local image to an online repo
-- push — Send a local image to an online repo
-- build — Build an image
+### Разработка
+> Измените владельца образов «neknarej» на своего в файлах: compose.*.yaml и manage.nu. Затем перезагрузите модуль manage.nu командой `use manage.nu *`
+- send — отправить все образы в Docker Hub. `send serviceName` — отправить только serviceName
+- tag — привязать локальный образ к онлайн-репозиторию
+- push — отправить локальный образ в онлайн-репозиторий
+- build — собрать образ
 
-### About The Project Code
-The project supports 3 environments:
-- local — Used on host
-- dev — Used inside docker for local development (switches the project to local network operation)
-- prod — Used inside docker in production (switches the project to external network operation)
+### О коде проекта
+Проект поддерживает 3 окружения:
+- local — используется на хосте
+- dev — используется внутри Docker для локальной разработки (переключает проект на работу в локальной сети)
+- prod — используется внутри Docker в продакшене (переключает проект на работу во внешней сети)
 
-> The gateway-server and services use a connection secured via mTLS
+> gateway-server и сервисы используют соединение, защищённое через mTLS
 >
-> Each service has the Swagger UI at `service_url/swagger`
-> 
-> All services Swagger UI page at `gateway-server_url/swagger`
-> 
-> To edit the OpenApi specification, you should edit files in /swagger/docs/*. Then run nu-script nu /nu/swagger-gen.nu FileName. **Important!!!** Provide only filename *.swagger.yaml. If you create a new file, edit the nu-script. Then commit the changes and update the service with the command `go get your-repo/swagger@commit-hash`
+> Каждый сервис имеет Swagger UI по адресу `service_url/swagger`
+>
+> Все страницы Swagger UI сервисов доступны по адресу `gateway-server_url/swagger`
+>
+> Чтобы отредактировать спецификацию OpenAPI, отредактируйте файлы в /swagger/docs/*. Затем запустите nu-скрипт `nu /nu/swagger-gen.nu FileName`. **Важно!!!** Указывайте только имя файла *.swagger.yaml. Если вы создаёте новый файл, отредактируйте nu-скрипт. Затем закоммитьте изменения и обновите сервис командой `go get your-repo/swagger@commit-hash`
